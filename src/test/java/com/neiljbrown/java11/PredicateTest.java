@@ -36,11 +36,13 @@ public class PredicateTest {
    */
   @Test
   public void testNot() {
-    final String lyrics = "How long before I get in?\n" +
-      "Before it starts, before I begin?\n" +
-      "How long before you decide?\n" +
-      "\n" +
-      "Before I know what it feels like?\n";
+    final String lyrics = """
+      How long before I get in?
+      Before it starts, before I begin?
+      How long before you decide?
+      
+      Before I know what it feels like?
+      """;
 
     // Prior to Java 11, a Lambda function which negates the result of a method invocation on a single param could
     // NOT be reduced to a method reference, e.g.
