@@ -141,14 +141,15 @@ public class StringTest {
    */
   @Test
   public void testLines() {
-    final String rhyme = "Twinkle, twinkle, little star,\n" +
-      "How I wonder what you are.\r" +
-      "Up above the world so high,\r\n" +
-      "Like a diamond in the sky.\n" +
-      "Twinkle, twinkle, little star,\r" +
-      "How I wonder what you are!";
+    final String rhyme = """
+      Twinkle, twinkle, little star,
+      How I wonder what you are.\
+      Up above the world so high,
+      Like a diamond in the sky.
+      Twinkle, twinkle, little star,\
+      How I wonder what you are!""";
 
-    List<String> lines = rhyme.lines().collect(Collectors.toList());
+    List<String> lines = rhyme.stripIndent().lines().collect(Collectors.toList());
 
     assertThat(lines).hasSize(6);
     assertThat(lines).startsWith("Twinkle, twinkle, little star,");

@@ -21,6 +21,18 @@ apply plugin: 'eclipse'
 apply plugin: 'idea'
 apply plugin: 'java'
 
+// Java version configuration
+sourceCompatibility = 21
+targetCompatibility = 21
+
+compileJava {
+    options.compilerArgs += ['--source', '21', '--target', '21']
+}
+
+compileTestJava {
+    options.compilerArgs += ['--source', '21', '--target', '21']
+}
+
 // *********************************************************************************************************************
 // Project Properties
 // *********************************************************************************************************************
@@ -33,22 +45,21 @@ apply plugin: 'java'
 ext {
   // Cribbed from https://github.com/mindscratch/reactor-offline/blob/master/build.gradle
   javadocLinks = [
-    "http://docs.oracle.com/javase/11/docs/api/"
+    "https://docs.oracle.com/en/java/javase/21/docs/api/"
   ] as String[]
 }
 
 repositories {
   mavenCentral()
-  jcenter()
 }
 
 dependencies {
   // Compile-time dependencies
 
   // Test dependencies
-  testCompile("org.junit.jupiter:junit-jupiter-api:${junitJupiterVersion}")
-  testCompile("org.assertj:assertj-core:${assertjVersion}")
-  testRuntime("org.junit.jupiter:junit-jupiter-engine:${junitJupiterVersion}")
+  testImplementation("org.junit.jupiter:junit-jupiter-api:${junitJupiterVersion}")
+  testImplementation("org.assertj:assertj-core:${assertjVersion}")
+  testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitJupiterVersion}")
 }
 
 // *********************************************************************************************************************
@@ -63,8 +74,8 @@ eclipse {
 
 idea {
   project {
-    jdkName = '11'
-    languageLevel = '11'
+    jdkName = '21'
+    languageLevel = '21'
   }
 }
 
